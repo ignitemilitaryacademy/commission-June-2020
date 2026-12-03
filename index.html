@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>National Defence Academy - Khadakwasla, Pune, India</title>
+    <!-- Tailwind CSS for responsive layout & clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN for Back Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Google Fonts: Oswald / Roboto Condensed for classic Academy header look + Inter for crisp body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           GLOBAL ANTI-COPY, ANTI-SELECT & ANTI-SAVE SECURITY STYLES
+           ========================================================= */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-user-drag: none !important;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f5f7;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+
+        /* Academy Title Typography matching reference screenshot */
+        .nda-title-font {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* Gradient Header matching reference maroon tone */
+        .nda-top-bar {
+            background-color: #6e0000;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.22);
+        }
+
+        .nda-main-header {
+            background: linear-gradient(90deg, #7c0000 0%, #990000 50%, #7c0000 100%);
+            border-bottom: 2px solid #b8860b;
+        }
+
+        /* Navy Blue Navbar matching reference screenshot */
+        .nda-navbar {
+            background-color: #002147;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Protected Crest Wrapper to prevent long-press or drag saving on Mobile & Desktop */
+        .crest-shield-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .crest-shield-wrapper svg {
+            pointer-events: none !important;
+            user-select: none !important;
+        }
+
+        .crest-shield-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            background: transparent;
+        }
+
+        /* Custom subtle scrollbar for table horizontal scroll on smaller viewports */
+        .table-scroll-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        .table-scroll-container::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 9999px;
+        }
+        .table-scroll-container::-webkit-scrollbar-thumb {
+            background: #7c0000;
+            border-radius: 9999px;
+        }
+
+        /* Toast Notification styling (Replaces alert()) */
+        #security-toast {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        /* Print protection: hide content if user attempts Ctrl+P / Print */
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+
+    <!-- =========================================================
+         1. TOP BAR: LIVE 24-HOUR DATE & TIME (NO AM/PM, NO LINKS)
+         ========================================================= -->
+    <div class="nda-top-bar text-white py-2 px-3 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto flex items-center justify-between sm:justify-end">
+            <!-- Subtle label visible on wider screens, unified clock across mobile & desktop -->
+            <span class="text-[11px] sm:text-xs text-amber-200/90 font-medium tracking-wide uppercase sm:mr-4">
+                Official Portal
+            </span>
+            <div class="inline-flex items-center gap-2 bg-black/30 border border-amber-400/30 rounded-md px-3 py-1 text-xs sm:text-sm font-mono font-semibold text-amber-300 shadow-inner">
+                <i class="fa-regular fa-clock text-amber-400" aria-hidden="true"></i>
+                <span id="live-datetime-24h">03 Dec 2026 | 13:41:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         2. MAIN HEADER: STRICTLY ONE IMAGE (NDA GOLDEN CREST)
+         ========================================================= -->
+    <header class="nda-main-header py-3.5 sm:py-5 px-3 sm:px-6 lg:px-10 shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-start gap-3 sm:gap-5">
+            <!-- ONLY IMAGE IN ENTIRE HEADER/PAGE: High-Detail Protected Inline SVG NDA Crest -->
+            <div class="crest-shield-wrapper w-14 h-14 sm:w-20 sm:h-20" aria-label="National Defence Academy Crest">
+                <!-- Transparent Anti-Save / Anti-Long-Press Overlay -->
+                <div class="crest-shield-overlay"></div>
+                <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]" role="img" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ndaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF099" />
+                            <stop offset="40%" stop-color="#FACC15" />
+                            <stop offset="75%" stop-color="#D97706" />
+                            <stop offset="100%" stop-color="#92400E" />
+                        </linearGradient>
+                        <linearGradient id="ndaGoldBright" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FEF08A" />
+                            <stop offset="100%" stop-color="#CA8A04" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Crossed Swords (Army) -->
+                    <g stroke="url(#ndaGold)" stroke-width="4.2" stroke-linecap="round">
+                        <line x1="22" y1="22" x2="118" y2="118" />
+                        <line x1="118" y1="22" x2="22" y2="118" />
+                        <!-- Sword Hilts -->
+                        <line x1="28" y1="100" x2="40" y2="112" stroke-width="5" />
+                        <line x1="112" y1="100" x2="100" y2="112" stroke-width="5" />
+                    </g>
+
+                    <!-- Eagle Wings (Air Force) -->
+                    <path d="M12 58 C26 46, 46 48, 56 60 C44 62, 30 66, 16 74 Z" fill="url(#ndaGold)" />
+                    <path d="M128 58 C114 46, 94 48, 84 60 C96 62, 110 66, 124 74 Z" fill="url(#ndaGold)" />
+                    <path d="M18 75 C32 67, 46 68, 55 74 C44 77, 32 80, 22 86 Z" fill="url(#ndaGoldBright)" />
+                    <path d="M122 75 C108 67, 94 68, 85 74 C96 77, 108 80, 118 86 Z" fill="url(#ndaGoldBright)" />
+
+                    <!-- Central Anchor (Navy) -->
+                    <g fill="none" stroke="url(#ndaGoldBright)" stroke-width="4.5" stroke-linecap="round">
+                        <circle cx="70" cy="36" r="6" />
+                        <line x1="70" y1="42" x2="70" y2="106" />
+                        <line x1="56" y1="53" x2="84" y2="53" />
+                        <path d="M48 92 C52 108, 88 108, 92 92" />
+                    </g>
+
+                    <!-- Ashoka Lions Crown Top -->
+                    <g fill="url(#ndaGoldBright)">
+                        <rect x="58" y="21" width="24" height="6" rx="2" />
+                        <circle cx="63" cy="15" r="4.5" />
+                        <circle cx="70" cy="13" r="5" />
+                        <circle cx="77" cy="15" r="4.5" />
+                    </g>
+
+                    <!-- Bottom Motto Scroll -->
+                    <path d="M36 112 Q70 124 104 112 L100 122 Q70 133 40 122 Z" fill="url(#ndaGold)" stroke="#5c2800" stroke-width="1" />
+                    <text x="70" y="121" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#4a0404" font-family="sans-serif">SEVA PARMO DHARMA</text>
+                </svg>
+            </div>
+
+            <!-- Academy Name & Location matching Screenshot Typography & Colors -->
+            <div class="flex flex-col justify-center">
+                <h1 class="nda-title-font text-2xl sm:text-4xl md:text-[42px] font-semibold text-[#FACC15] leading-tight drop-shadow-[0_2px_3px_rgba(0,0,0,0.65)]">
+                    National Defence Academy
+                </h1>
+                <p class="nda-title-font text-sm sm:text-lg md:text-xl font-medium text-[#FDE047] tracking-wide mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                    Khadakwasla, Pune, India
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         3. NAVIGATION BAR: ONLY RIGHT-ALIGNED BACK BUTTON WITH FA ICON
+         ========================================================= -->
+    <nav class="nda-navbar py-2.5 px-3 sm:px-6 lg:px-10" aria-label="Primary Navigation">
+        <div class="max-w-7xl mx-auto flex items-center justify-end">
+            <button
+                type="button"
+                id="nav-back-btn"
+                class="inline-flex items-center gap-2 bg-[#8B0000] hover:bg-[#a30000] active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg border border-amber-400/50 shadow transition duration-150 cursor-pointer"
+                title="Go Back"
+            >
+                <i class="fa fa-arrow-left text-amber-300" aria-hidden="true"></i>
+                <span>Back</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         4. MAIN CONTENT AREA: SINGLE-ROW TABLE + DETAILS CARD
+         ========================================================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-6 sm:space-y-8">
+
+        <!-- SECTION A: SINGLE-ROW TABLE FORMAT -->
+        <section aria-labelledby="table-heading" class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+            <div class="bg-[#002147] text-white px-4 sm:px-6 py-3.5 border-b-2 border-[#b8860b] flex items-center justify-between">
+                <h2 id="table-heading" class="text-sm sm:text-base font-semibold tracking-wide uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-400" aria-hidden="true"></i>
+                    <span>Officer Service Record Summary</span>
+                </h2>
+                <span class="text-[11px] sm:text-xs bg-amber-400/20 text-amber-200 border border-amber-400/40 px-2.5 py-0.5 rounded-full font-medium">
+                    Verified Entry
+                </span>
+            </div>
+
+            <!-- Responsive Horizontal Scroll Container so Single Line Row stays intact on Mobile & Desktop -->
+            <div class="table-scroll-container overflow-x-auto w-full">
+                <table class="w-full text-left border-collapse whitespace-nowrap">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-800 border-b border-gray-300 text-xs sm:text-sm uppercase tracking-wider">
+                            <th class="py-3.5 px-4 font-bold border-r border-gray-200">Service Number</th>
+                            <th class="py-3.5 px-4 font-bold border-r border-gray-200">Officer Name</th>
+                            <th class="py-3.5 px-4 font-bold border-r border-gray-200">Service Prefix (IC)</th>
+                            <th class="py-3.5 px-4 font-bold border-r border-gray-200">Arm / Service (INF)</th>
+                            <th class="py-3.5 px-4 font-bold">Overview</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 text-xs sm:text-sm text-gray-800">
+                        <tr class="hover:bg-amber-50/60 transition-colors">
+                            <td class="py-4 px-4 font-bold text-[#7c0000] border-r border-gray-200">
+                                IC-85497X
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-gray-900 border-r border-gray-200">
+                                Keshav Kumar
+                            </td>
+                            <td class="py-4 px-4 border-r border-gray-200">
+                                Stands for Indian Commission, indicating a Permanent Commission officer in the Indian Army.
+                            </td>
+                            <td class="py-4 px-4 border-r border-gray-200">
+                                Indicates the Infantry, the primary combat arm responsible for ground combat operations.
+                            </td>
+                            <td class="py-4 px-4">
+                                IC-85497X is the Indian Army personal service number assigned to an officer named Keshav Kumar from the Infantry (abbreviated as INF).
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION B: FORMATTED OFFICER CONTENT BLOCK BELOW TABLE -->
+        <section aria-labelledby="officer-content-heading" class="bg-white rounded-xl shadow-md border border-gray-200 p-5 sm:p-8 border-l-4 border-l-[#8B0000]">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+                <span class="inline-flex items-center px-3 py-1 rounded-md text-sm sm:text-base font-bold bg-[#8B0000] text-amber-300 tracking-wide shadow-sm">
+                    IC-85497X
+                </span>
+                <h3 id="officer-content-heading" class="text-lg sm:text-xl font-bold text-[#002147]">
+                    Indian Army Officer Service Details
+                </h3>
+            </div>
+
+            <p class="text-sm sm:text-base text-gray-800 leading-relaxed mb-5 font-medium">
+                IC-85497X is the Indian Army personal service number assigned to an officer named <strong class="text-gray-950">Keshav Kumar</strong> from the Infantry (abbreviated as <strong class="text-gray-950">INF</strong>).
+            </p>
+
+            <ul class="space-y-3 text-sm sm:text-base text-gray-700 bg-gray-50 rounded-lg p-4 sm:p-5 border border-gray-200">
+                <li class="flex items-start gap-3">
+                    <span class="mt-1.5 w-2 h-2 rounded-full bg-[#8B0000] flex-shrink-0"></span>
+                    <div>
+                        <strong class="text-gray-900">Service Prefix (IC):</strong> Stands for Indian Commission, indicating a Permanent Commission officer in the Indian Army.
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-1.5 w-2 h-2 rounded-full bg-[#002147] flex-shrink-0"></span>
+                    <div>
+                        <strong class="text-gray-900">Arm/Service (INF):</strong> Indicates the Infantry, the primary combat arm responsible for ground combat operations.
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         5. FOOTER SECTION: CENTERED WHITE TEXT ON DARK BACKGROUND
+         ========================================================= -->
+    <footer class="nda-main-header text-white py-5 px-4 sm:px-6 lg:px-10 mt-auto border-t-2 border-[#b8860b]">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-xs sm:text-sm font-medium text-white tracking-wide">
+                &copy; 2026 National Defence Academy, Khadakwasla, Pune, India. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Non-intrusive Custom Toast Message Box (No alert() used) -->
+    <div id="security-toast" class="fixed bottom-5 right-5 z-50 opacity-0 pointer-events-none translate-y-2 bg-[#002147] text-white text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-lg border border-amber-400/60 flex items-center gap-2">
+        <i class="fa-solid fa-lock text-amber-400"></i>
+        <span id="security-toast-msg">Content copying and saving are disabled on this portal.</span>
+    </div>
+
+    <!-- =========================================================
+         6. JAVASCRIPT: LIVE 24H CLOCK, BACK BUTTON & ANTI-COPY GUARD
+         ========================================================= -->
+    <script>
+        (function () {
+            "use strict";
+
+            // 1. Live 24-Hour Date & Time Updater (Strict 24-Hour Format, Zero AM/PM)
+            function updateDateTime24H() {
+                try {
+                    const now = new Date();
+                    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+                    const day = String(now.getDate()).padStart(2, "0");
+                    const month = months[now.getMonth()];
+                    const year = now.getFullYear();
+
+                    const hours = String(now.getHours()).padStart(2, "0");     // 00 - 23 (24-Hour Format)
+                    const minutes = String(now.getMinutes()).padStart(2, "0"); // 00 - 59
+                    const seconds = String(now.getSeconds()).padStart(2, "0"); // 00 - 59
+
+                    const formattedString = `${day} ${month} ${year} | ${hours}:${minutes}:${seconds}`;
+                    const clockEl = document.getElementById("live-datetime-24h");
+                    if (clockEl) {
+                        clockEl.textContent = formattedString;
+                    }
+                } catch (err) {
+                    console.error("Clock update error:", err);
+                }
+            }
+
+            updateDateTime24H();
+            setInterval(updateDateTime24H, 1000);
+
+            // 2. Custom Toast Helper (Replaces browser alert())
+            let toastTimer = null;
+            function showToastMessage(message) {
+                const toast = document.getElementById("security-toast");
+                const toastMsg = document.getElementById("security-toast-msg");
+                if (!toast || !toastMsg) return;
+
+                toastMsg.textContent = message;
+                toast.classList.remove("opacity-0", "translate-y-2");
+                toast.classList.add("opacity-100", "translate-y-0");
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove("opacity-100", "translate-y-0");
+                    toast.classList.add("opacity-0", "translate-y-2");
+                }, 2500);
+            }
+
+            // 3. Back Button Click Handler
+            const backBtn = document.getElementById("nav-back-btn");
+            if (backBtn) {
+                backBtn.addEventListener("click", function () {
+                    if (window.history.length > 1) {
+                        window.history.back();
+                    } else {
+                        showToastMessage("No previous page in browser history.");
+                    }
+                });
+            }
+
+            // 4. Comprehensive Anti-Copy, Anti-Right-Click, Anti-Save & Anti-Inspect Guards
+            document.addEventListener("contextmenu", function (e) {
+                e.preventDefault();
+                showToastMessage("Right-click and image saving are disabled.");
+                return false;
+            });
+
+            ["copy", "cut", "paste", "dragstart", "selectstart"].forEach(function (evtName) {
+                document.addEventListener(evtName, function (e) {
+                    e.preventDefault();
+                    if (evtName === "copy" || evtName === "cut") {
+                        showToastMessage("Copying content is restricted.");
+                    }
+                    return false;
+                });
+            });
+
+            // Block common keyboard shortcuts (Ctrl+C, Ctrl+U, Ctrl+S, Ctrl+P, Ctrl+A, F12, Ctrl+Shift+I/J/C)
+            document.addEventListener("keydown", function (e) {
+                const key = e.key ? e.key.toLowerCase() : "";
+                const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+                if (
+                    e.key === "F12" ||
+                    (isCtrlOrCmd && ["c", "u", "s", "p", "a", "x"].includes(key)) ||
+                    (isCtrlOrCmd && e.shiftKey && ["i", "j", "c"].includes(key))
+                ) {
+                    e.preventDefault();
+                    showToastMessage("This action is disabled for content security.");
+                    return false;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
